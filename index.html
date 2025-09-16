@@ -1,25 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To do list app</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Calculator</title>
 </head>
 <body>
-    <div class="container">
-        <div class="todo-app">
-            <h2>To-Do List <img src="images/todologo.png"> </h2>
-            <div class="row" style="border: 2px solid;">
-            <input type="text" id="input-box" placeholder="Add your text">
-            <button onclick="addTask()">Add</button>
-            </div>
-        <ul id="list-container">
-            <!-- <li class="checked">Task 1</li> 
-            <li>Task 2</li>
-            <li>Task 3</li>-->
-        </ul>    
+  <div class="container">
+    <div class="Calculator">
+      <input type="text" placeholder="0"id="outputscreen">
+      <button onclick="Clear()">Cl</button>
+      <button onclick="Delete()">Del</button>
+      <button onclick="display('9')">9</button>
+      <button onclick="display('8')">8</button>
+      <button onclick="display('7')">7</button>
+      <button onclick="display('6')">6</button>
+      <button onclick="display('5')">5</button>
+      <button onclick="display('4')">4</button>
+      <button onclick="display('3')">3</button>
+      <button onclick="display('2')">2</button>
+      <button onclick="display('1')">1</button>
+      <button onclick="display('0')">0</button>
+      <button onclick="display('/')">/</button>
+      <button onclick="display('%')">%</button>
+      <button onclick="display('*')">*</button>
+      <button onclick="display('+')">+</button>
+      <button onclick="display('-')">-</button>
+      <button onclick="display('.')">.</button>
+      <button onclick="calculate()" class="equal">=</button>
     </div>
-    <script src="script.js"></script>
+  </div>
+  <script>
+    let outputscreen=document.getElementById("outputscreen");
+
+    function display(num){
+      outputscreen.value += num;
+    }
+    function calculate(){
+      try {
+        outputscreen.value = eval(outputscreen.value);
+      }
+      catch(err){
+        alert("invalid number");
+      }
+    }
+    function Clear(){
+      outputscreen.value = " ";
+    }
+    function Delete(){
+      outputscreen.value = outputscreen.value.slice(0, -1);
+    }
+    
+  </script>
+  
 </body>
-</html>
+
+
+
